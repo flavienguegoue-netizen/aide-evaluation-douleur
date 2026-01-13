@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Aide à l’évaluation de la douleur</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: Arial, sans-serif; background:#f5f5f5; padding:20px; }
+h1, h2, h3 { color:#2c3e50; }
+button {
+  width:100%; padding:15px; margin:10px 0; font-size:16px;
+  border:none; border-radius:6px; background:#007acc; color:white;
+}
+.back { background:#777; }
+.section {
+  display:none; background:white; padding:20px; border-radius:8px;
+}
+.section.active { display:block; }
+a {
+  display:block; margin:10px 0; font-size:16px;
+  color:#007acc; text-decoration:none;
+}
+.footer {
+  margin-top:30px; font-size:12px; color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Aide à l’évaluation de la douleur</h1>
+
+<div id="home" class="section active">
+  <h2>Type de patient</h2>
+  <button onclick="go('adulte')">Adulte</button>
+  <button onclick="go('enfant')">Enfant</button>
+  <button onclick="go('age')">Personne âgée</button>
+</div>
+
+<div id="adulte" class="section">
+  <h2>Adulte</h2>
+  <button onclick="go('adulte_com')">Communicant</button>
+  <button onclick="go('adulte_non')">Non communicant / confus</button>
+  <button class="back" onclick="go('home')">Retour</button>
+</div>
+
+<div id="adulte_com" class="section">
+  <h2>Adulte communicant – Auto-évaluation</h2>
+  <a href="https://www.sfetd-douleur.org/wp-content/uploads/2019/08/notice_-_echelle_numerique.pdf" target="_blank">Échelle Numérique (EN)</a>
+  <a href="http://medicalcul.free.fr/eva_adulte.html" target="_blank">Échelle Visuelle Analogique (EVA)</a>
+  <a href="https://www.larhumatologie.fr/outils/echelle-verbale-simple/" target="_blank">Échelle Verbale Simple (EVS)</a>
+  <a href="https://www.rhumato.info/docs/Questionnaire%20douleur%20Saint%20Antoine.pdf" target="_blank">Questionnaire de Saint-Antoine</a>
+  <a href="https://ajl-asso.fr/wp-content/uploads/sites/4/2022/09/08-Echelle-EDMONTON.pdf" target="_blank">ESAS</a>
+  <button class="back" onclick="go('adulte')">Retour</button>
+</div>
+
+<div id="adulte_non" class="section">
+  <h2>Adulte non communicant – Hétéro-évaluation</h2>
+  <a href="https://pediadol.org/wp-content/uploads/2022/03/EDAAP.pdf" target="_blank">EDAAP</a>
+  <a href="https://www.cnrd.fr/14/page/8111/Echelle_GED-DI.html" target="_blank">GED-DI</a>
+  <button class="back" onclick="go('adulte')">Retour</button>
+</div>
+
+<div id="enfant" class="section">
+  <h2>Enfant</h2>
+  <button onclick="go('enfant_4')">&lt; 4 ans</button>
+  <button onclick="go('enfant_4plus')">≥ 4 ans</button>
+  <button onclick="go('enfant_8plus')">≥ 8 ans</button>
+  <button class="back" onclick="go('home')">Retour</button>
+</div>
+
+<div id="enfant_4" class="section">
+  <h2>Enfant &lt; 4 ans</h2>
+  <a href="https://www.cnrd.fr/14/page/8100/Evendol.html" target="_blank">EVENDOL</a>
+  <a href="https://pediadol.org/wp-content/uploads/2019/05/EDIN.pdf" target="_blank">EDIN</a>
+  <a href="https://pediadol.org/flacc-face-legs-activity-cry-consolability/" target="_blank">FLACC</a>
+  <button class="back" onclick="go('enfant')">Retour</button>
+</div>
+
+<div id="enfant_4plus" class="section">
+  <h2>Enfant ≥ 4 ans</h2>
+  <a href="https://pediadol.org/fps-r-faces-pain-scale-revised-echelle-des-visages/" target="_blank">Échelle des visages (FPS-R)</a>
+  <a href="https://pediadol.org/echelle-verbale-simple/" target="_blank">Échelle Verbale Simple</a>
+  <a href="https://pediadol.org/schema-du-bonhomme/" target="_blank">Schéma corporel</a>
+  <a href="https://pediadol.org/flacc-face-legs-activity-cry-consolability/" target="_blank">FLACC</a>
+  <a href="https://www.cnrd.fr/14/page/8111/Echelle_GED-DI.html" target="_blank">GED-DI</a>
+  <button class="back" onclick="go('enfant')">Retour</button>
+</div>
+
+<div id="enfant_8plus" class="section">
+  <h2>Enfant ≥ 8 ans</h2>
+  <a href="https://www.sfetd-douleur.org/wp-content/uploads/2019/08/notice_-_echelle_numerique.pdf" target="_blank">Échelle Numérique (EN)</a>
+  <a href="http://medicalcul.free.fr/eva_adulte.html" target="_blank">Échelle Visuelle Analogique (EVA)</a>
+  <a href="https://www.larhumatologie.fr/outils/echelle-verbale-simple/" target="_blank">Échelle Verbale Simple</a>
+  <a href="https://www.cnrd.fr/14/page/8111/Echelle_GED-DI.html" target="_blank">GED-DI</a>
+  <button class="back" onclick="go('enfant')">Retour</button>
+</div>
+
+<div id="age" class="section">
+  <h2>Personne âgée</h2>
+  <button onclick="go('age_com')">Communicante</button>
+  <button onclick="go('age_non')">Non communicante</button>
+  <button class="back" onclick="go('home')">Retour</button>
+</div>
+
+<div id="age_com" class="section">
+  <h2>Personne âgée communicante</h2>
+  <a href="https://www.sfetd-douleur.org/wp-content/uploads/2019/08/notice_-_echelle_numerique.pdf" target="_blank">Échelle Numérique (EN)</a>
+  <a href="http://medicalcul.free.fr/eva_adulte.html" target="_blank">Échelle Visuelle Analogique (EVA)</a>
+  <a href="https://www.larhumatologie.fr/outils/echelle-verbale-simple/" target="_blank">Échelle Verbale Simple</a>
+  <a href="https://www.rhumato.info/docs/Questionnaire%20douleur%20Saint%20Antoine.pdf" target="_blank">Questionnaire de Saint-Antoine</a>
+  <a href="https://ajl-asso.fr/wp-content/uploads/sites/4/2022/09/08-Echelle-EDMONTON.pdf" target="_blank">ESAS</a>
+  <button class="back" onclick="go('age')">Retour</button>
+</div>
+
+<div id="age_non" class="section">
+  <h2>Personne âgée non communicante</h2>
+  <a href="https://www.doloplus.fr/pdf/doloplus-fr.pdf" target="_blank">DOLOPLUS</a>
+  <a href="https://www.doloplus.fr/pdf/algoplus-fr.pdf" target="_blank">ALGOPLUS</a>
+  <a href="https://www.soignantenehpad.fr/pages/themes-de-soin/la-douleur-des-personnes-agees-en-maison-de-retraite/echelle-de-boureau.html" target="_blank">Échelle de Bourreau</a>
+  <a href="https://www.sfetd-douleur.org/wp-content/uploads/2021/04/ECPA-2.pdf" target="_blank">ECPA</a>
+  <button class="back" onclick="go('age')">Retour</button>
+</div>
+
+<div class="footer">
+Outil d’aide à l’évaluation de la douleur – ne se substitue pas au jugement clinique.<br>
+Sources : HAS, SFETD, Pediadol, CNRD.
+</div>
+
+<script>
+function go(id) {
+  var sections = document.getElementsByClassName('section');
+  for (var i = 0; i < sections.length; i++) {
+    sections[i].classList.remove('active');
+  }
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
